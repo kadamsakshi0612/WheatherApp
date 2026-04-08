@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Weather App</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: linear-gradient(to right, #4facfe, #00f2fe);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .box {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    input {
+      padding: 10px;
+      width: 200px;
+      border-radius: 8px;
+      border: 1px solid gray;
+    }
+
+    button {
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #4facfe;
+      color: white;
+      cursor: pointer;
+      margin-left: 5px;
+    }
+
+    #result {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <h2>🌤 Weather App</h2>
+
+    <input type="text" id="city" placeholder="Enter city">
+    <button onclick="getWeather()">Search</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const apiKey = "79fdedc662e2d03b8370ac4d266bc7ae"; // 🔴 Put your API key here
+
+    async function getWeather() {
+      const city = document.getElementById("city").value;
+
+      if (city === "") {
+        alert("Please enter city name");
+        return;
+      }
+
+      const url = "https://api.openweathermap.org/data/2.5/weather?q=" 
+                  + city + 
+                  "&appid=" + apiKey + 
+                  "&units=metric";
+
+      try {
+        const response = await fetch(url);
+        const data = await response.json();
+
+        if (data.cod === 200) {
+          document.getElementById("result").innerHTML =
+            "<h3>" + data.name + "</h3>" +
+            "<p>🌡 Temperature: " + data.main.temp + " °C</p>" +
+            "<p>☁ Weather: " + data.weather[0].main + "</p>" +
+            "<p>💧 Humidity: " + data.main.humidity + "%</p>" +
+            "<p>🌬 Wind: " + data.wind.speed + " m/s</p>";
+        } else {
+          document.getElementById("result").innerHTML = "❌ City not found";
+        }
+
+      } catch (error) {
+        document.getElementById("result").innerHTML = "⚠ Error fetching data";
+      }
+    }
+  </script>
+
+</body>
+</html>
